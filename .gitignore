@@ -8,7 +8,8 @@ dist/
 .template-manifest.json
 src/library/.generated/
 .env
-!.env.local
+.env.*
+!.env.example
 sites-config/features.json
 functions/functionMetadata.json
 *.local

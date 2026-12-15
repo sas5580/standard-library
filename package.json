@@ -25,7 +25,7 @@
     "add-directory-locator": "yextve add-directory-locator"
   },
   "engines": {
-    "node": "^22.18.0"
+    "node": "^22.22.2"
   },
   "dependencies": {
     "@puckeditor/core": "0.24.2",
@@ -47,7 +47,7 @@
     "@radix-ui/react-toggle": "^1.1.18",
     "@testing-library/react": "^16.3.3",
     "@types/jest-axe": "^3.5.9",
-    "@types/node": "^26.4.1",
+    "@types/node": "^22.20.2",
     "@types/pngjs": "^6.0.5",
     "@types/react": "^18.2.77",
     "@types/react-dom": "^18.2.25",
