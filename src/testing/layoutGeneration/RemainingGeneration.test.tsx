@@ -122,10 +122,7 @@ describe("remaining generation contracts", () => {
   it.each(Object.entries(sections))(
     "%s declares expected generation support",
     (name) => {
-      // FormSection is not supported by layout generation.
-      expect(Boolean(catalog.data.components[name].generation)).toBe(
-        name !== "FormSection"
-      );
+      expect(catalog.data.components[name].generation).toBeDefined();
     }
   );
 

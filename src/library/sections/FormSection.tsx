@@ -976,6 +976,10 @@ const formSectionFields: YextFields<FormSectionProps> = {
         filter: { types: ["type.string"] },
       },
       formType: {
+        generation: {
+          instructions:
+            "Preserve the existing form type unless the user explicitly asks to change it.",
+        },
         type: "radio",
         label: msg("form.formType", "Form Type"),
         options: [
@@ -1014,6 +1018,10 @@ const formSectionFields: YextFields<FormSectionProps> = {
         ],
       },
       fields: {
+        generation: {
+          instructions:
+            "When asked to add a question, append it and preserve the existing rows and their order. Include first and last name and the field for the default contact method. When preferred contact method is enabled, include the preferred contact method selector and both phone and email fields.",
+        },
         type: "array",
         label: msg("form.fields", "Form Fields"),
         defaultItemProps: { type: "text", label: "", key: "", required: false },
@@ -1059,10 +1067,16 @@ const formSectionFields: YextFields<FormSectionProps> = {
             showFieldSelector: false,
           },
           key: {
+            generation: {
+              required: false,
+              instructions:
+                "Set a unique, non-empty submission key for custom text, dropdown and checkbox group fields. Omit it for standard fields. A label-only edit keeps the existing key. If a request might be asking to update the submission key, confirm whether the key should change and explain that changing it can affect how submissions are handled.",
+            },
             type: "text",
             label: msg("form.customFieldKey", "Custom Field Key"),
           },
           required: {
+            generation: { required: false },
             type: "radio",
             label: msg("form.required", "Required"),
             options: [
@@ -1071,6 +1085,11 @@ const formSectionFields: YextFields<FormSectionProps> = {
             ],
           },
           options: {
+            generation: {
+              required: false,
+              instructions:
+                "Provide at least one option for dropdown and checkbox group fields. Every option must have a non-blank value.",
+            },
             type: "array",
             label: msg("form.options", "Options"),
             defaultItemProps: { label: "", value: "" },
@@ -1088,6 +1107,10 @@ const formSectionFields: YextFields<FormSectionProps> = {
                 showFieldSelector: false,
               },
               value: {
+                generation: {
+                  instructions:
+                    "A label-only edit keeps the existing submitted value. If a request might be asking to update the submitted value, confirm whether the value should change and explain that changing it can affect how submissions are handled.",
+                },
                 type: "text",
                 label: msg("form.optionValue", "Option Value"),
               },
@@ -1102,6 +1125,7 @@ const formSectionFields: YextFields<FormSectionProps> = {
     label: msg("fields.styles", "Styles"),
     objectFields: {
       backgroundColor: {
+        generation: { required: false },
         type: "basicSelector",
         label: msg("fields.backgroundColor", "Background Color"),
         options: "BACKGROUND_COLOR",
@@ -1243,7 +1267,6 @@ export const FormSection: YextComponentConfig<FormSectionProps> = {
       <FormSectionComponent {...props} />
     </VisibilityWrapper>
   ),
-  layoutGenerationMetadata: { exclude: true },
 };
 
 export const config: SectionConfig = {

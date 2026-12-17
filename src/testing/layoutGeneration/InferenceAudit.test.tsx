@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { FormSection } from "../../library/sections/FormSection.tsx";
+import { hasInvalidConfiguration } from "../../library/shared/sectionSupport/form/formSectionUtils.ts";
 import {
   catalog,
   components,
@@ -9,13 +11,10 @@ describe("field inference coverage", () => {
   it("covers every authorable field without unknown omissions", () => {
     expect(catalog.fieldOmissions).toEqual([]);
   });
-  it("infers supported components and explicitly excludes forms", () => {
-    expect(components.FormSection.layoutGenerationMetadata?.exclude).toBe(true);
-    expect(catalog.data.components.FormSection.generation).toBeUndefined();
+  it("infers generation schemas for all components", () => {
     for (const [name, component] of Object.entries(components)) {
       expect(component.layoutGenerationMetadata?.props, name).toBeUndefined();
-      if (name !== "FormSection")
-        expect(catalog.data.components[name].generation, name).toBeDefined();
+      expect(catalog.data.components[name].generation, name).toBeDefined();
     }
   });
 });
@@ -169,5 +168,27 @@ describe("inferred slotted sources", () => {
       props.slots = [{ Column: children }];
       expect(generationSchema("Grid").safeParse(props).success).toBe(true);
     }
+  });
+
+  it("accepts appending a dropdown to an existing form", () => {
+    const props = structuredClone(FormSection.defaultProps!);
+    delete props.styles.backgroundColor;
+    const dropdown = {
+      type: "dropdown",
+      label: { defaultValue: "How hungry are you from 1–5?" },
+      key: "hungerRating",
+      required: false,
+      options: ["1", "2", "3", "4", "5"].map((value) => ({
+        label: { defaultValue: value },
+        value,
+      })),
+    } as const;
+    const fields = [...props.data.fields, dropdown];
+    const data = { ...props.data, fields };
+
+    const parsed = generationSchema("FormSection").parse({ ...props, data });
+
+    expect(parsed.data).toEqual(data);
+    expect(hasInvalidConfiguration(data, { id: "test-entity" })).toBe(false);
   });
 });
